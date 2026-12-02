@@ -24,7 +24,7 @@ jobs:
   cards:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
 
       - name: Generate cards
         uses: vn7n24fzkq/github-profile-summary-cards@release
@@ -36,6 +36,7 @@ jobs:
           USERNAME: ${{ github.repository_owner }}
           THEME: tokyonight
           TIME_ZONE: Asia/Dhaka
+          EXCLUDE: "PHP,HTML"
           AUTO_PUSH: false
 
       - name: Publish to the metrics branch
