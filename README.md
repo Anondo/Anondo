@@ -89,8 +89,8 @@ var me = Engineer{
 ## 📊 Stats for nerds
 
 <p align="center">
-  <img height="165" src="https://github-readme-stats.vercel.app/api?username=Anondo&show_icons=true&theme=tokyonight&hide_border=true&count_private=true" alt="GitHub stats" />
-  <img height="165" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Anondo&layout=compact&theme=tokyonight&hide_border=true&langs_count=6" alt="Top languages" />
+  <img width="49%" src="https://raw.githubusercontent.com/Anondo/Anondo/metrics/3-stats.svg" alt="GitHub stats" />
+  <img width="49%" src="https://raw.githubusercontent.com/Anondo/Anondo/metrics/2-most-commit-language.svg" alt="Most used languages by commits" />
 </p>
 
 ---

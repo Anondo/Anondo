@@ -1,0 +1,56 @@
+# Builds the "Stats for nerds" cards and publishes them to the `metrics` branch.
+#
+# The `metrics` branch only ever holds a single commit: every run replaces it
+# with a force-push, so bot commits never pile up and `main` is never touched.
+
+name: Profile cards
+
+on:
+  schedule:
+    - cron: "0 0 * * 1" # every Monday, 00:00 UTC
+  workflow_dispatch: # run by hand from the Actions tab
+  push:
+    branches: [main]
+    paths: [.github/workflows/profile-cards.yml] # run once when this file changes
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-cards
+  cancel-in-progress: true
+
+jobs:
+  cards:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate cards
+        uses: vn7n24fzkq/github-profile-summary-cards@release
+        env:
+          # Uses a personal access token if you add one as SUMMARY_GITHUB_TOKEN,
+          # otherwise the workflow's built-in token.
+          GITHUB_TOKEN: ${{ secrets.SUMMARY_GITHUB_TOKEN || secrets.GITHUB_TOKEN }}
+        with:
+          USERNAME: ${{ github.repository_owner }}
+          THEME: tokyonight
+          TIME_ZONE: Asia/Dhaka
+          AUTO_PUSH: false
+
+      - name: Publish to the metrics branch
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/cards"
+          mkdir -p "$out"
+          cp profile-summary-card-output/tokyonight/*.svg "$out/"
+
+          cd "$out"
+          git init -q -b metrics
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "chore: update profile cards"
+          git push --force -q "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" metrics
