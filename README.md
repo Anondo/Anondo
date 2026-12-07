@@ -41,7 +41,7 @@ var me = Engineer{
 	Name:   "Ahmad Ananda Anabil",
 	Handle: "@Anondo",
 	Base:   "Dhaka 🇧🇩",
-	Speaks: []string{"Go", "Python", "YAML (fluently, unfortunately)"},
+	Speaks: []string{"Go", "Python" , "Whatever i need to"},
 	Loves:  []string{"distributed systems", "Kubernetes", "AWS", "open source", "self-hosting"},
 	Motto:  "Design for failure. Scale for success. Automate the rest.",
 }
