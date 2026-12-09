@@ -49,7 +49,7 @@ var me = Engineer{
 
 ---
 
-## 🧠 What I do & what I geek out on
+## 🧠 What I Do & What I Geek Out On
 
 <table>
 <tr>
@@ -86,7 +86,7 @@ var me = Engineer{
 
 ---
 
-## 📊 Stats for nerds
+## 📊 Stats For Nerds
 
 <p align="center">
   <img width="49%" src="https://raw.githubusercontent.com/Anondo/Anondo/metrics/3-stats.svg" alt="GitHub stats" />
